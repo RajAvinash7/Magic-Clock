@@ -1,44 +1,98 @@
-🪄 Invisibility Cloak using OpenCV
 
-This project creates a Harry Potter-style invisibility cloak using Python and OpenCV.
-A red cloth is detected in the webcam feed and replaced with the background, making it look invisible.
 
-🚀 How it Works
-Capture background without cloak.
-Convert each frame to HSV color space
-Detect cloak color (red) using HSV ranges.
-Replace cloak pixels with background.
-Display final output in real-time.
+# 🪄 Invisibility Cloak using OpenCV
 
-▶️ Run the Project
+This project is a fun **Computer Vision application** inspired by the Harry Potter “Invisibility Cloak.”
+It uses **OpenCV** and **NumPy** to detect a red-colored cloak in real time and replaces it with the background, making the cloak appear invisible.
+
+---
+
+## 🚀 Features
+
+* Detects **red color cloak** using HSV color space.
+* Replaces cloak area with **captured background** to simulate invisibility.
+* Supports **real-time video processing** using webcam.
+* Option to **re-capture background** if lighting changes.
+* Debug mode to visualize the cloak mask.
+
+---
+
+## 📂 Project Structure
+
+```
+📁 Invisibility-Cloak
+ ┣ 📜 cloak.py          # Main Python script
+ ┣ 📜 README.md         # Documentation
+```
+
+---
+
+## ⚙️ Requirements
+
+Make sure you have the following installed:
+
+* Python 3.7+
+* [OpenCV](https://pypi.org/project/opencv-python/)
+* NumPy
 
 Install dependencies:
+
+```bash
 pip install opencv-python numpy
+```
 
-Run:
-python cloak.py
+---
 
+## ▶️ How to Run
 
-Controls:
-ESC → Exit
-b → Recapture background
+1. Clone this repository:
 
-✨ Key Code Steps
-cap = cv2.VideoCapture(0)             # Open webcam
+   ```bash
+   git clone https://github.com/your-username/Invisibility-Cloak.git
+   cd Invisibility-Cloak
+   ```
+2. Run the script:
 
-bg = cv2.flip(cap.read()[1], 1)       # Capture background
+   ```bash
+   python cloak.py
+   ```
+3. Steps to use:
 
-hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)  # Convert to HSV
+   * Stay still while the background is being captured.
+   * Wear a **red-colored cloth/cloak**.
+   * Watch it disappear! 🪄
 
-mask = cv2.inRange(hsv, lower, upper) # Detect red cloak
+---
 
-cloak = cv2.bitwise_and(bg, bg, mask=mask)  
+## 🎮 Controls
 
-rest  = cv2.bitwise_and(frame, frame, mask=cv2.bitwise_not(mask))
+* **ESC** → Exit program
+* **b** → Re-capture background
 
-final = cv2.addWeighted(cloak, 1, rest, 1, 0)  # Merge
+---
 
+## 🧠 How it Works
 
-📸 Example
-Without cloak → background captured.
-With red cloak → cloak disappears, background shows.
+1. Captures a still **background frame**.
+2. Converts each frame to **HSV color space**.
+3. Detects red cloak using **two HSV ranges** (since red wraps around HSV spectrum).
+4. Creates a **mask** of red regions and replaces them with background pixels.
+5. Displays the combined output in real time.
+
+---
+
+## 📝 Future Improvements
+
+* Support for different cloak colors.
+* More robust background capture in dynamic lighting.
+* Add option to record invisibility effect video.
+
+---
+
+## 🙌 Credits
+
+Developed by AVINASH RAJ
+Inspired by Harry Potter 🧙‍♂️
+
+---
+
